@@ -95,27 +95,70 @@ git config --global user.email "github-hesabindaki-eposta@ornek.com"
 
 **3A-3. Depoyu hazırla ve ilk kaydı (commit) oluştur**
 
+> ℹ️ **Bu klasörde bu adım zaten yapıldı.** Depo oluşturuldu ve ilk kayıt alındı. Emin olmak için
+> `git log --oneline` çalıştır. En az bir satır görüyorsan aşağıdaki komutları **atla**,
+> doğrudan **"Kontrol: kayıtta hangi dosyalar var?"** kısmına geç.
+
+Depoyu ilk kez hazırlıyorsan:
+
 ```powershell
 git init
 git add .
-git status
-```
-
-`git status` çıktısını kontrol et:
-- ✅ Listede şunlar **olmalı**: `app.py`, `features.py`, `validation.py`, `requirements.txt`,
-  `.streamlit/config.toml`, `model/titanic_model.joblib`, `model/metrics.json`, `tests/`, `reports/`
-- ❌ Listede şunlar **olmamalı**: `.venv/`, `data/`, `Rapor.docx`, `ODEV_2.docx`
-
-Liste doğruysa kaydı oluştur:
-
-```powershell
 git commit -m "Titanic hayatta kalma tahmini - Streamlit uygulaması"
 git branch -M main
 ```
 
+**Kontrol: kayıtta hangi dosyalar var?**
+
+Kayda giren dosyaların tamamını görmek için şu komutu çalıştır:
+
+```powershell
+git ls-files
+```
+
+Çıktı tam olarak şu 16 dosya olmalı:
+
+```
+.gitignore
+.streamlit/config.toml
+DEPLOY.md
+README.md
+app.py
+features.py
+make_report.py
+model/metrics.json
+model/titanic_model.joblib
+reports/feature_importance.png
+reports/model_comparison.png
+requirements-dev.txt
+requirements.txt
+tests/test_validation.py
+train.py
+validation.py
+```
+
+- ✅ Uygulamanın bulutta çalışması için **mutlaka** bulunması gerekenler: `app.py`, `features.py`, `validation.py`,
+  `requirements.txt`, `.streamlit/config.toml`, `model/titanic_model.joblib`, `model/metrics.json`
+- ❌ Listede şunlar **olmamalı**: `.venv/`, `data/`, `__pycache__/`, `Rapor.docx`, `ODEV_2.docx`.
+  Bunların dışarıda bırakıldığını `git status --ignored` ile görebilirsin; *"Ignored files"* başlığı altında listelenirler.
+
+> 💡 **`git add .` sonrası `git status` "nothing to commit, working tree clean" diyorsa hata yok.**
+> `git status` deponun tamamını değil, yalnızca **son kayıttan sonra değişen** dosyaları gösterir.
+> Bu mesaj, her şeyin zaten kayıtta olduğu ve eklenecek yeni bir değişiklik olmadığı anlamına gelir.
+> Depodaki dosyaların tamamını görmek için `git status` yerine `git ls-files` kullan.
+
 **3A-4. GitHub'a gönder (push)**
 
-`KULLANICI_ADIN` kısmını kendi kullanıcı adınla değiştir. 2-5. adımda kopyaladığın adresi de yapıştırabilirsin:
+Göndermeden önce `git status` çalıştır. *"nothing to commit, working tree clean"* görmelisin.
+Değişmiş dosya listeleniyorsa (ör. `modified: DEPLOY.md`), önce onları da kaydet:
+
+```powershell
+git add .
+git commit -m "Değişikliğin kısa açıklaması"
+```
+
+Sonra depoyu GitHub'a bağla ve gönder. `KULLANICI_ADIN` kısmını kendi kullanıcı adınla değiştir.
+2-5. adımda kopyaladığın adresi de yapıştırabilirsin:
 
 ```powershell
 git remote add origin https://github.com/KULLANICI_ADIN/titanic-streamlit.git
@@ -268,6 +311,8 @@ Linki **gizli pencerede** aç (Chrome/Edge: `Ctrl + Shift + N`). Böylece giriş
 |---|---|
 | `git push` sırasında **rejected / fetch first** hatası | Depo README veya .gitignore ile oluşturulmuş, yani boş değil. Önce `git pull origin main --allow-unrelated-histories --no-rebase --no-edit`, sonra tekrar `git push -u origin main` çalıştır |
 | **remote origin already exists** | Adres daha önce eklenmiş. Düzeltmek için: `git remote set-url origin https://github.com/KULLANICI_ADIN/titanic-streamlit.git` |
+| `git add .` sonrası `git status` **"nothing to commit, working tree clean"** diyor | Hata değil. Dosyalar zaten kayıtta ve son kayıttan beri değişiklik yok. Kayıttaki dosyaları `git ls-files` ile kontrol et (bkz. 3A-3), sonra 3A-4 ile push et |
+| `git push` sırasında **"No configured push destination"** veya **"'origin' does not appear to be a git repository"** | GitHub adresi henüz eklenmemiş. 3A-4'teki `git remote add origin ...` komutunu çalıştır |
 | **Author identity unknown** | 3A-2 adımındaki iki `git config` komutunu çalıştır, sonra `git commit` komutunu tekrarla |
 | `git` komutu tanınmıyor | Git kurulu değil veya PowerShell kurulumdan önce açıldı. Git'i kur ve PowerShell'i kapatıp yeniden aç |
 | Streamlit'te depo listede görünmüyor | GitHub bağlı değil (4-5. adım) veya liste eksik. Depo adını elle yaz ya da **"Paste GitHub URL"** kullan |

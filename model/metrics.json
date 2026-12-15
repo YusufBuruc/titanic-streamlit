@@ -1,0 +1,161 @@
+{
+  "trained_at": "2026-12-15T14:21:26",
+  "sklearn_version": "1.9.1",
+  "dataset": {
+    "n_rows": 1309,
+    "n_train": 1047,
+    "n_test": 262,
+    "survival_rate": 0.3819709702062643,
+    "missing": {
+      "age": 263,
+      "fare": 1,
+      "embarked": 2
+    },
+    "ranges": {
+      "age": {
+        "min": 0.1667,
+        "max": 80.0,
+        "median": 28.0
+      },
+      "fare": {
+        "min": 0.0,
+        "max": 512.3292,
+        "median": 14.4542
+      },
+      "sibsp": {
+        "min": 0.0,
+        "max": 8.0,
+        "median": 0.0
+      },
+      "parch": {
+        "min": 0.0,
+        "max": 9.0,
+        "median": 0.0
+      }
+    },
+    "title_counts": {
+      "Mr": 757,
+      "Miss": 264,
+      "Mrs": 198,
+      "Master": 61,
+      "Rare": 29
+    }
+  },
+  "comparison": [
+    {
+      "model": "Lojistik Regresyon",
+      "cv_accuracy": 0.8089861016176805,
+      "cv_std": 0.010751354137813224,
+      "test_accuracy": 0.8320610687022901,
+      "test_f1": 0.7755102040816326,
+      "test_roc_auc": 0.8829938271604938,
+      "best_params": {
+        "C": 10
+      },
+      "n_candidates": 5
+    },
+    {
+      "model": "Random Forest",
+      "cv_accuracy": 0.8070813397129187,
+      "cv_std": 0.0188733971939405,
+      "test_accuracy": 0.8549618320610687,
+      "test_f1": 0.7978723404255319,
+      "test_roc_auc": 0.8856172839506172,
+      "best_params": {
+        "max_depth": 4,
+        "min_samples_leaf": 1,
+        "n_estimators": 200
+      },
+      "n_candidates": 16
+    },
+    {
+      "model": "Gradient Boosting",
+      "cv_accuracy": 0.8013351560719982,
+      "cv_std": 0.003899542664534506,
+      "test_accuracy": 0.8244274809160306,
+      "test_f1": 0.7553191489361702,
+      "test_roc_auc": 0.8895370370370369,
+      "best_params": {
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "n_estimators": 200
+      },
+      "n_candidates": 8
+    }
+  ],
+  "best_model": {
+    "name": "Lojistik Regresyon",
+    "params": {
+      "C": 10
+    },
+    "cv_accuracy": 0.8089861016176805,
+    "cv_std": 0.010751354137813224
+  },
+  "test_metrics": {
+    "accuracy": 0.8320610687022901,
+    "precision": 0.7916666666666666,
+    "recall": 0.76,
+    "f1": 0.7755102040816326,
+    "roc_auc": 0.8829938271604938
+  },
+  "confusion_matrix": [
+    [
+      142,
+      20
+    ],
+    [
+      24,
+      76
+    ]
+  ],
+  "feature_importance": [
+    {
+      "feature": "sex",
+      "label": "Cinsiyet",
+      "mean": 0.20591603053435117,
+      "std": 0.03092486444330487
+    },
+    {
+      "feature": "pclass",
+      "label": "Bilet sınıfı",
+      "mean": 0.02958015267175578,
+      "std": 0.010161205734331403
+    },
+    {
+      "feature": "title",
+      "label": "Unvan",
+      "mean": 0.022900763358778685,
+      "std": 0.011257924583017283
+    },
+    {
+      "feature": "sibsp",
+      "label": "Kardeş/eş sayısı",
+      "mean": 0.022519083969465704,
+      "std": 0.00877862595419847
+    },
+    {
+      "feature": "age",
+      "label": "Yaş",
+      "mean": 0.010305343511450432,
+      "std": 0.012549070399063817
+    },
+    {
+      "feature": "parch",
+      "label": "Ebeveyn/çocuk sayısı",
+      "mean": 0.006488549618320655,
+      "std": 0.004368520283305201
+    },
+    {
+      "feature": "embarked",
+      "label": "Biniş limanı",
+      "mean": 0.004007633587786291,
+      "std": 0.007866207574627845
+    },
+    {
+      "feature": "fare",
+      "label": "Bilet ücreti",
+      "mean": -0.0024809160305343026,
+      "std": 0.00471725461614818
+    }
+  ]
+}

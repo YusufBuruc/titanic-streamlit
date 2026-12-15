@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+~$*.docx
+
+# Kişisel bilgi içerebilecek belgeler herkese açık depoya gönderilmez
+ODEV_2.docx
+Rapor.docx
